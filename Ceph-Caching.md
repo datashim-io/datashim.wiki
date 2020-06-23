@@ -1,3 +1,5 @@
+**The instructions currently work only for the branch https://github.com/IBM/dataset-lifecycle-framework/tree/fixed-caching**
+
 # Minikube installation
 
 First we need to have a working cluster.
