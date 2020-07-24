@@ -12,7 +12,7 @@ All the S3-related operations should be replaced with the [Object Bucket API](ht
 
 # Vault-based access management
 
-In our current approach, for the datasets which require credentials are stored in secrets. Secrets is the de-facto kubernetes solution for storing credentials. However there are some problems when it comes to datasets. We might want to restrict the access to the datasets between the users in the same namespace. We would be able to support scenarios where UserA and UserB are on the same namespace but UserA has datasets which only they can access.
+In our current approach, for the datasets which require credentials are stored in secrets. Secrets is the de-facto kubernetes solution for storing credentials. However there are some problems when it comes to datasets. We might want to restrict the access to the datasets between the users in the same namespace. We would be able to support scenarios where UserA and UserB are on the same namespace but UserA has datasets which only they can access. Plan to leverage [TSI](https://github.com/IBM/trusted-service-identity)
 
 # Spectrum Scale Caching Plugin
 
