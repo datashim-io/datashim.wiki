@@ -24,3 +24,5 @@ csi-s3-2gwcs                       2/2     Running             0          79s
 dataset-operator-76f795587-cljfm   1/1     Running             0          77s
 generate-keys-q8s99                0/1     Completed           0          67s
 ```
+
+We will loosely follow the example posted in https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb
