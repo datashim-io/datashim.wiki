@@ -25,4 +25,4 @@ dataset-operator-76f795587-cljfm   1/1     Running             0          77s
 generate-keys-q8s99                0/1     Completed           0          67s
 ```
 
-We will loosely follow the example posted in https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb
+We will loosely follow the example posted in [mnist_vanilla_k8s.ipynb](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
