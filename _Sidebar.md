@@ -1,8 +1,7 @@
 <ul>
-  <li>Top level page
+  <li>Kubeflow
     <ul>
-      <li>Sub-page</li>
-      <li>Sub-page two</li>
+      <li><a href="./Kubeflow---Model-Storing-in-S3-Buckets-with-DLF">Kubeflow Model Storing in S3 Buckets with DLF</a></li>
     </ul>
-</li>
+ </li>
 </ul>
