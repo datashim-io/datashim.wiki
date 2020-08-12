@@ -1,4 +1,5 @@
-There are few ways you can leverage DLF to assist you while working with kubeflow. 
+There are few ways you can leverage DLF to assist you while working with kubeflow.
+**NOTE:**All example yaml files mentioned in the wiki are also available in [examples/kubeflow](https://github.com/IBM/dataset-lifecycle-framework/tree/fixed-caching/examples/kubeflow)
 
 ## Requirements
 
