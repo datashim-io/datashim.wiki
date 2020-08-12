@@ -43,7 +43,7 @@ In case you use an authenticated registry, follow the instructions in [configure
 ### Create an S3 Bucket and a dataset
 
 If you have an existing s3 bucket you can use, please proceed with this one.
-Otherwise follow the instructions in [Configure IBM COS Storage](https://render.githubusercontent.com/view/ipynb?commit=8bc13cc6fe1be1e03d6606b66bd9be17bd604b90&enc_url=68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f6b756265666c6f772f6578616d706c65732f386263313363633666653162653165303364363630366236366264396265313762643630346239302f6d6e6973742f6d6e6973745f69626d2e6970796e62&nwo=kubeflow%2Fexamples&path=mnist%2Fmnist_ibm.ipynb&repository_id=119894375&repository_type=Repository#Required-Services-and-Credentials)
+Otherwise follow the instructions in [Configure IBM COS Storage](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
 
 Now we need to create a dataset to point to the newly created bucket. Create a file that looks like this:
 ```
@@ -208,4 +208,109 @@ Create the deployment:
 ```
 kubectl create -f tensorboard.yaml -n {my-namespace}
 ```
-You can expose the service and access it remotely as described here: [Tensorboard access](https://render.githubusercontent.com/view/ipynb?commit=8bc13cc6fe1be1e03d6606b66bd9be17bd604b90&enc_url=68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f6b756265666c6f772f6578616d706c65732f386263313363633666653162653165303364363630366236366264396265313762643630346239302f6d6e6973742f6d6e6973745f76616e696c6c615f6b38732e6970796e62&nwo=kubeflow%2Fexamples&path=mnist%2Fmnist_vanilla_k8s.ipynb&repository_id=119894375&repository_type=Repository#Deploy-Tensorboard)
+You can expose the service and access it remotely as described here: [Tensorboard access](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
+
+### Model Serving
+
+Again you can leverage DLF to serve the model you trained. 
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: mnist
+  name: tensor-serving
+spec:
+  selector:
+    matchLabels:
+      app: mnist-model
+  template:
+    metadata:
+      annotations:
+        sidecar.istio.io/inject: "false"
+      labels:
+        app: mnist-model
+        version: v1
+    spec:
+      serviceAccount: default-editor
+      containers:
+        - args:
+            - --port=9000
+            - --rest_api_port=8500
+            - --model_name=mnist
+            - --model_base_path=/mnt/dataset/mnist/export
+          command:
+            - /usr/bin/tensorflow_model_server
+          env:
+            - name: modelBasePath
+              value: /mnt/dataset/mnist/export
+          image: tensorflow/serving:1.15.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            tcpSocket:
+              port: 9000
+          name: mnist
+          ports:
+            - containerPort: 9000
+            - containerPort: 8500
+          resources:
+            limits:
+              cpu: "4"
+              memory: 4Gi
+            requests:
+              cpu: "1"
+              memory: 1Gi
+          volumeMounts:
+            - mountPath: /var/config/
+              name: model-config
+            - mountPath: "/mnt/dataset"
+              name: "your-dataset"
+      volumes:
+        - configMap:
+            name: tensor-serving
+          name: model-config
+        - name: "your-dataset"
+          persistentVolumeClaim:
+            claimName: "your-dataset"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    prometheus.io/path: /monitoring/prometheus/metrics
+    prometheus.io/port: "8500"
+    prometheus.io/scrape: "true"
+  labels:
+    app: mnist-model
+  name: tensor-serving
+spec:
+  ports:
+    - name: grpc-tf-serving
+      port: 9000
+      targetPort: 9000
+    - name: http-tf-serving
+      port: 8500
+      targetPort: 8500
+  selector:
+    app: mnist-model
+  type: ClusterIP
+---
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: tensor-serving
+data:
+  monitoring_config.txt: |-
+    prometheus_config: {{
+      enable: true,
+      path: "/monitoring/prometheus/metrics"
+    }}
+```
+Now create the deployment:
+```
+kubectl create -f tensorflow-serving -n {my-namespace}
+```
+
+If you want to deploy the demo with the MNIST UI follow the instructions in [MNIST UI](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
