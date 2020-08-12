@@ -23,7 +23,7 @@ docker push {MY-REGISTRY}/mnist-model
 
 In case you use an authenticated registry, follow the instructions in [configure-docker-credentials](https://github.com/kubeflow/examples/tree/master/mnist#configure-docker-credentials)
 
-## Create an S3 Bucket and a dataset
+## Create an S3 Bucket and its Dataset
 
 If you have an existing s3 bucket you can use, please proceed with this one.
 Otherwise follow the instructions in [Configure IBM COS Storage](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
