@@ -165,3 +165,47 @@ Make sure to replace `your-dataset` with the name of your dataset. Create the TF
 kubectl create -f tfjob.yaml -n {my-namespace}
 ```
 You should see the job running and the model stored in the end in the remote S3 bucket.
+
+### View the Model in Tensorboard
+
+You can inspect the model you created and stored in the remote S3 bucket by creating the following yaml file which again leverages the Dataset created.
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: mnist-tensorboard
+  name: mnist-tensorboard
+spec:
+  selector:
+    matchLabels:
+      app: mnist-tensorboard
+  template:
+    metadata:
+      labels:
+        app: mnist-tensorboard
+        version: v1
+    spec:
+      serviceAccount: default-editor
+      containers:
+        - command:
+            - /usr/local/bin/tensorboard
+            - --logdir=/mnt/dataset/mnist
+            - --port=80
+          image: tensorflow/tensorflow:1.15.2-py3
+          volumeMounts:
+            - mountPath: "/mnt/dataset"
+              name: "your-dataset"
+          name: tensorboard
+          ports:
+            - containerPort: 80
+      volumes:
+        - name: "your-dataset"
+          persistentVolumeClaim:
+            claimName: "your-dataset"
+```
+Create the deployment:
+```
+kubectl create -f tensorboard.yaml -n {my-namespace}
+```
+You can expose the service and access it remotely as described here: [Tensorboard access](https://render.githubusercontent.com/view/ipynb?commit=8bc13cc6fe1be1e03d6606b66bd9be17bd604b90&enc_url=68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f6b756265666c6f772f6578616d706c65732f386263313363633666653162653165303364363630366236366264396265313762643630346239302f6d6e6973742f6d6e6973745f76616e696c6c615f6b38732e6970796e62&nwo=kubeflow%2Fexamples&path=mnist%2Fmnist_vanilla_k8s.ipynb&repository_id=119894375&repository_type=Repository#Deploy-Tensorboard)
