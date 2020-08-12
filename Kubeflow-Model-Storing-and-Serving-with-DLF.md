@@ -5,25 +5,7 @@ There are few ways you can leverage DLF to assist you while working with kubeflo
 You have permissions to install DLF and a namespace where you can use for kubeflow (to create TFJobs, launch Jupyter notebooks etc)
 Lets assume the namespace you can use is `{my-namespace}`. Feel free to change accordingly.
 
-## Installation using kubectl
-```
-git clone https://github.com/IBM/dataset-lifecycle-framework.git
-cd dataset-lifecycle-framework
-git checkout fixed-caching #TODO remove when branch merged
-make DATASET_OPERATOR_NAMESPACE={my-namespace} NAMESPACES_TO_MONITOR={my-namespace} deployment
-```
-
-If everything worked well you should see this:
-```
-NAME                               READY   STATUS              RESTARTS   AGE
-csi-attacher-nfsplugin-0           2/2     Running             0          78s
-csi-attacher-s3-0                  1/1     Running             0          78s
-csi-nodeplugin-nfsplugin-j4ljv     2/2     Running             0          78s
-csi-provisioner-s3-0               1/1     Running             0          78s
-csi-s3-2gwcs                       2/2     Running             0          79s
-dataset-operator-76f795587-cljfm   1/1     Running             0          77s
-generate-keys-q8s99                0/1     Completed           0          67s
-```
+Make sure you first follow the guide for [Installation](https://github.com/IBM/dataset-lifecycle-framework/wiki/Installation)
 
 We will loosely follow the example posted in [mnist_vanilla_k8s.ipynb](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
 
@@ -40,7 +22,7 @@ docker push {MY-REGISTRY}/mnist-model
 
 In case you use an authenticated registry, follow the instructions in [configure-docker-credentials](https://github.com/kubeflow/examples/tree/master/mnist#configure-docker-credentials)
 
-### Create an S3 Bucket and a dataset
+## Create an S3 Bucket and a dataset
 
 If you have an existing s3 bucket you can use, please proceed with this one.
 Otherwise follow the instructions in [Configure IBM COS Storage](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
@@ -65,7 +47,7 @@ Now just execute:
 kubectl create -f my-dataset.yaml -n {my-namespace}
 ```
 
-### Launch a TFJob
+## Launch a TFJob
 
 Now we are ready to launch a tfjob in a much less verbose way since DLF takes care of mounting the dataset and providing access to the tensorflow pod:
 ```
@@ -166,7 +148,7 @@ kubectl create -f tfjob.yaml -n {my-namespace}
 ```
 You should see the job running and the model stored in the end in the remote S3 bucket.
 
-### View the Model in Tensorboard
+## View the Model in Tensorboard
 
 You can inspect the model you created and stored in the remote S3 bucket by creating the following yaml file which again leverages the Dataset created.
 ```
@@ -210,7 +192,7 @@ kubectl create -f tensorboard.yaml -n {my-namespace}
 ```
 You can expose the service and access it remotely as described here: [Tensorboard access](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
 
-### Model Serving
+## Model Serving
 
 Again you can leverage DLF to serve the model you trained. 
 ```
