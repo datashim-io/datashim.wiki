@@ -2,7 +2,7 @@ We will show how you can use DLF to store/serve trained models using S3 Buckets.
 
 ## Requirements
 
-You have permissions to install DLF and a namespace where you can use for kubeflow (to create TFJobs, launch Jupyter notebooks etc)
+You have permissions to install DLF and a namespace where you can use for kubeflow (to create TFJobs, deployments etc)
 Lets assume the namespace you can use is `{my-namespace}`. Feel free to change accordingly.
 
 Make sure you first follow the guide for [Installation](https://github.com/IBM/dataset-lifecycle-framework/wiki/Installation)
