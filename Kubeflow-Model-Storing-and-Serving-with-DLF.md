@@ -1,5 +1,4 @@
-There are few ways you can leverage DLF to assist you while working with kubeflow.
-**NOTE:**All example yaml files mentioned in the wiki are also available in [examples/kubeflow](https://github.com/IBM/dataset-lifecycle-framework/tree/fixed-caching/examples/kubeflow)
+We will show how you can use DLF to store/serve trained models using S3 Buckets.
 
 ## Requirements
 
@@ -9,6 +8,8 @@ Lets assume the namespace you can use is `{my-namespace}`. Feel free to change a
 Make sure you first follow the guide for [Installation](https://github.com/IBM/dataset-lifecycle-framework/wiki/Installation)
 
 We will loosely follow the example posted in [mnist_vanilla_k8s.ipynb](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
+
+**NOTE:** All example yaml files mentioned in the wiki are also available in [examples/kubeflow](https://github.com/IBM/dataset-lifecycle-framework/tree/fixed-caching/examples/kubeflow)
 
 ## Build model container
 
