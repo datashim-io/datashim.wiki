@@ -29,3 +29,23 @@ Now just execute:
 ```
 kubectl create -f my-dataset.yaml -n {my-namespace}
 ```
+
+## Provision Notebook with the Data Volume
+
+Now use the Kubeflow Central Dashboard to follow the rest of the guide.
+Choose the "Notebook Servers" item:
+
+![Notebook Servers](https://raw.githubusercontent.com/IBM/dataset-lifecycle-framework/master/doc/pictures/kubeflow1.png)
+
+Select "New server":
+
+![New server](https://raw.githubusercontent.com/IBM/dataset-lifecycle-framework/master/doc/pictures/kubeflow2.png)
+
+Head over to the "Data Volumes" section and fill out the form as follows:
+
+![Data Volumes](https://raw.githubusercontent.com/IBM/dataset-lifecycle-framework/master/doc/pictures/kubeflow3.png)
+
+Now you can press "Launch" to start the notebook server.
+
+After you connect, you can list the contents of `/mnt/dataset` and verity that the reflect the contents for your remote S3 bucket.
+**NOTE**: all the changes that you do in this directory (delete,create,modify) will be reflected on the remote bucket
