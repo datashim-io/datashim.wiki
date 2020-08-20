@@ -63,6 +63,9 @@ spec:
       replicas: 1
       template:
         metadata:
+          labels:
+           dataset.0.id: "your-dataset"
+           dataset.0.useas: "mount"
           annotations:
             sidecar.istio.io/inject: "false"
         spec:
@@ -72,53 +75,54 @@ spec:
               command:
                 - python
                 - /opt/model.py
-                - --tf-model-dir=/mnt/dataset/mnist
-                - --tf-export-dir=/mnt/dataset/mnist/export
+                - --tf-model-dir=/mnt/datasets/your-dataset/mnist
+                - --tf-export-dir=/mnt/datasets/your-dataset/mnist/export
                 - --tf-train-steps=200
                 - --tf-batch-size=100
                 - --tf-learning-rate=0.1
               image: yiannisgkoufas/mnist
-              volumeMounts:
-                - mountPath: "/mnt/dataset"
-                  name: "your-dataset"
               workingDir: /opt
-          volumes:
-            - name: "your-dataset"
-              persistentVolumeClaim:
-                claimName: "your-dataset"
+              resources:
+                limits:
+                  ephemeral-storage: "10Gi"
+                requests:
+                  ephemeral-storage: "10Gi"
           restartPolicy: OnFailure
     Chief:
       replicas: 1
       template:
         metadata:
+          labels:
+            dataset.0.id: "your-dataset"
+            dataset.0.useas: "mount"
           annotations:
             sidecar.istio.io/inject: "false"
         spec:
           serviceAccount: default-editor
           containers:
             - name: tensorflow
+              resources:
+                limits:
+                  ephemeral-storage: "10Gi"
+                requests:
+                  ephemeral-storage: "10Gi"
               command:
                 - python
                 - /opt/model.py
-                - --tf-model-dir=/mnt/dataset/mnist
-                - --tf-export-dir=/mnt/dataset/mnist/export
+                - --tf-model-dir=/mnt/datasets/your-dataset/mnist
+                - --tf-export-dir=/mnt/datasets/your-dataset/mnist/export
                 - --tf-train-steps=200
                 - --tf-batch-size=100
                 - --tf-learning-rate=0.1
               image: yiannisgkoufas/mnist
-              volumeMounts:
-                - mountPath: "/mnt/dataset"
-                  name: "your-dataset"
-              workingDir: /opt
-          volumes:
-            - name: "your-dataset"
-              persistentVolumeClaim:
-                claimName: "your-dataset"
           restartPolicy: OnFailure
     Worker:
       replicas: 1
       template:
         metadata:
+          labels:
+            dataset.0.id: "your-dataset"
+            dataset.0.useas: "mount"
           annotations:
             sidecar.istio.io/inject: "false"
         spec:
@@ -128,20 +132,13 @@ spec:
               command:
                 - python
                 - /opt/model.py
-                - --tf-model-dir=/mnt/dataset/mnist
-                - --tf-export-dir=/mnt/dataset/mnist/export
+                - --tf-model-dir=/mnt/datasets/your-dataset/mnist
+                - --tf-export-dir=/mnt/datasets/your-dataset/mnist/export
                 - --tf-train-steps=200
                 - --tf-batch-size=100
                 - --tf-learning-rate=0.1
               image: yiannisgkoufas/mnist
-              volumeMounts:
-                - mountPath: "/mnt/dataset"
-                  name: "your-dataset"
               workingDir: /opt
-          volumes:
-            - name: "your-dataset"
-              persistentVolumeClaim:
-                claimName: "your-dataset"
           restartPolicy: OnFailure
 ```
 Make sure to replace `your-dataset` with the name of your dataset. Create the TFJob like that:
