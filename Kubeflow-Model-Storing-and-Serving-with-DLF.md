@@ -225,7 +225,7 @@ kubectl create -f tensorboard.yaml -n {my-namespace}
 ```
 You can expose the service and access it remotely as described here: [Tensorboard access](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
 
-## Model Serving
+## Model Serving Using Tensorflow Serving
 
 Again you can leverage DLF to serve the model you trained. 
 ```
@@ -234,7 +234,7 @@ kind: Deployment
 metadata:
   labels:
     app: mnist
-  name: tensor-serving
+  name: tensorflow-serving
 spec:
   selector:
     matchLabels:
@@ -246,6 +246,8 @@ spec:
       labels:
         app: mnist-model
         version: v1
+        dataset.0.id: "your-dataset"
+        dataset.0.useas: "mount"
     spec:
       serviceAccount: default-editor
       containers:
@@ -253,12 +255,12 @@ spec:
             - --port=9000
             - --rest_api_port=8500
             - --model_name=mnist
-            - --model_base_path=/mnt/dataset/mnist/export
+            - --model_base_path=/mnt/datasets/your-dataset/mnist/export
           command:
             - /usr/bin/tensorflow_model_server
           env:
             - name: modelBasePath
-              value: /mnt/dataset/mnist/export
+              value: /mnt/datasets/your-dataset/mnist/export
           image: tensorflow/serving:1.15.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
@@ -280,15 +282,10 @@ spec:
           volumeMounts:
             - mountPath: /var/config/
               name: model-config
-            - mountPath: "/mnt/dataset"
-              name: "your-dataset"
       volumes:
         - configMap:
-            name: tensor-serving
+            name: tensorflow-serving
           name: model-config
-        - name: "your-dataset"
-          persistentVolumeClaim:
-            claimName: "your-dataset"
 ---
 apiVersion: v1
 kind: Service
@@ -299,7 +296,7 @@ metadata:
     prometheus.io/scrape: "true"
   labels:
     app: mnist-model
-  name: tensor-serving
+  name: tensorflow-serving
 spec:
   ports:
     - name: grpc-tf-serving
@@ -315,7 +312,7 @@ spec:
 kind: ConfigMap
 apiVersion: v1
 metadata:
-  name: tensor-serving
+  name: tensorflow-serving
 data:
   monitoring_config.txt: |-
     prometheus_config: {{
