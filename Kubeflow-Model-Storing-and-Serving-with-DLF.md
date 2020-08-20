@@ -225,6 +225,24 @@ kubectl create -f tensorboard.yaml -n {my-namespace}
 ```
 You can expose the service and access it remotely as described here: [Tensorboard access](https://github.com/kubeflow/examples/blob/master/mnist/mnist_vanilla_k8s.ipynb)
 
+## Model Serving Using [KFServing](https://www.kubeflow.org/docs/components/serving/kfserving/)
+
+You can leverage DLF to run the inference service on the model you trained using KFServing as follows:
+```
+apiVersion: "serving.kubeflow.org/v1alpha2"
+kind: "InferenceService"
+metadata:
+  name: "mnist-sample"
+spec:
+  default:
+    predictor:
+      tensorflow:
+        storageUri: "pvc://your-dataset/mnist/export"
+```
+Create the yaml:
+```
+kubectl create -f kfserving-inference.yaml -n {my-namespace}
+```
 ## Model Serving Using Tensorflow Serving
 
 Again you can leverage DLF to serve the model you trained. 
