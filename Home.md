@@ -1,4 +1,6 @@
-Welcome to the dataset-lifecycle-framework wiki!
+Welcome to the **Dataset Lifecycle Framework** wiki! Please find some useful guides, below.
 
+* [[Installation|Installation]]
+* [[Kubeflow|Kubeflow]]
 * [[Ceph Caching|Ceph-Caching]]
 * [[Roadmap|Roadmap]]
