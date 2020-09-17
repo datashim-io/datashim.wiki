@@ -2,8 +2,7 @@
 ```
 git clone https://github.com/IBM/dataset-lifecycle-framework.git
 cd dataset-lifecycle-framework
-git checkout fixed-caching #TODO remove when branch merged
-make DATASET_OPERATOR_NAMESPACE={my-namespace} NAMESPACES_TO_MONITOR={my-namespace} deployment
+make deployment
 ```
 
 If everything worked well you should see this:
