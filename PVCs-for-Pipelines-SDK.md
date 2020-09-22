@@ -82,7 +82,7 @@ if __name__ == "__main__":
 
 If instead you want to create a Dataset as part of your pipeline, you can create the Dataset yaml and invoke a `ResourceOp`.
 
-Before that you need to make sure that the service account `pipeline-runner` in namespace `kubeflow` can create/delete Datasets, so make sure you execute `kubectl apply -f examples/kubeflow/pipeline-runner-binding.yaml` before running the pipeline. The example rolebinding definition is in [examples/kubeflow/pipeline-runner-binding.yaml](https://github.com/IBM/dataset-lifecycle-framework/blob/master/examples/kubeflow/tensorflow-serving.yaml)
+Before that you need to make sure that the service account `pipeline-runner` in namespace `kubeflow` can create/delete Datasets, so make sure you execute `kubectl apply -f examples/kubeflow/pipeline-runner-binding.yaml` before running the pipeline. The example rolebinding definition is in [examples/kubeflow/pipeline-runner-binding.yaml](https://github.com/IBM/dataset-lifecycle-framework/blob/master/examples/kubeflow/pipeline-runner-binding.yaml)
 
 In the following pipeline we are creating the Dataset in step0 and then proceed to step1 to use it:
 
