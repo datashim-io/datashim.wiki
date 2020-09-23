@@ -49,7 +49,7 @@ orchestration and bring contributions on:
 for credentials of the different types of datasources 
 
 ## **Is anyone actually interested in the framework?**
-* **European Bioinformatics Institute** ( https://www.ebi.ac.uk/ ) are running a POC with DLF and Kubeflow.
+* **European Bioinformatics Institute** ( https://www.ebi.ac.uk/ ) are running a POC with DLF and Kubeflow on their cloud infrastructure
   * [David Yu Yuan](https://github.com/davidyuyuan) actually reached out to us after a CNCF presentation
 * People from **Open Data Hub** ( https://opendatahub.io/ ) are interested in integrating DLF in ODH
   * See relevant issue ( https://github.com/IBM/dataset-lifecycle-framework/issues/40 )
