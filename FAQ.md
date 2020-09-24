@@ -6,7 +6,7 @@ Current implementation supports S3- and NFS-based data sources.
 ## **That's it? You just add one more CRD?**
 
 **Not quite.** For every Dataset we create one Persistent Volume Claim
-which the users can mount directly to their pods. We have implemented
+which users can mount directly to their pods. We have implemented
 that logic as a regular Kubernetes Operator.
 
 ## **What is the motivation for this work? What problem does it solve?**
