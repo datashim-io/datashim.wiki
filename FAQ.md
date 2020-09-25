@@ -37,7 +37,7 @@ was https://github.com/ctrox/csi-s3 which we have forked and maintain in our rep
 https://github.com/IBM/dataset-lifecycle-framework/tree/master/src/csi-s3
 
 When the COSI interface becomes part of Kubernetes we will stop maintaining and directly
-**support COSI for creating a PVC for buckets in Object Store**s. COSI aims to manage the
+**support COSI for creating a PVC for buckets in Object Stores**. COSI aims to manage the
 full lifecycle of a bucket like provisioning, configuring access etc. which is beyond our scope.
 
 ## **Any other potential benefits you see with the framework?**
