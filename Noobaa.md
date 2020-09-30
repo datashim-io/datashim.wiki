@@ -53,3 +53,5 @@ spec:
     bucket: "my-bucket-eb7b15ee-20d9-4ca6-9591-b9472cecc69a"
     region: "" #it can be empty
 ```
+
+Now you can create the dataset (as a pointer to the Noobaa bucket) as follows: `kubectl create -f ./examples/noobaa/dataset-noobaa.yaml`
