@@ -1,3 +1,9 @@
+# Introduction
+
+NooBaa can collapse multiple storage silos into a single, scalable storage fabric, by its ability to virtualize any local storage, whether shared or dedicated, physical or virtual and include both private and public cloud storage, using the same S3 API and management tools. 
+
+More information [here](https://www.noobaa.io) and [here](https://github.com/noobaa/noobaa-operator)
+
 # Prerequisites
 
 Make sure that DLF is up and running on `dlf` namespace. Do a quick check with `kubectl get pods -n dlf`
@@ -55,3 +61,24 @@ spec:
 ```
 
 Now you can create the dataset (as a pointer to the Noobaa bucket) as follows: `kubectl create -f ./examples/noobaa/dataset-noobaa.yaml`
+
+# Verification it worked
+
+Create a pod that uses that dataset:
+
+<pre>
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    dataset.0.id: <b>"example-dataset"</b>
+    dataset.0.useas: "mount"
+spec:
+  containers:
+    - name: nginx
+      image: nginx
+</pre>
+
+Once the pod starts you can exec into it and find `file1.txt` and `file2.txt` under `/mnt/datasets/example-dataset` directory.
+Any changes you make from within the pod to that directory would be reflected on the Bucket created by Noobaa
