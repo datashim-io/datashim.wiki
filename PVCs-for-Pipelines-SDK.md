@@ -33,7 +33,7 @@ kubectl create -f my-dataset.yaml -n {my-namespace}
 
 Now within `{my-namespace}` you will find a PVC which you can use within your pipelines SDK without a problem.
 
-You can see the [example](https://github.com/IBM/dataset-lifecycle-framework/blob/fixed-caching/examples/kubeflow/volumeop.py) below which can use the PVC which was created out of your dataset.
+You can see the [example](https://github.com/IBM/dataset-lifecycle-framework/blob/master/examples/kubeflow/volumeop.py) below which can use the PVC which was created out of your dataset.
 ```
 import kfp
 import kfp.dsl as dsl
