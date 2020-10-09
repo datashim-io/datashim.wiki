@@ -74,3 +74,12 @@ spec:
       image: nginx
 EOF
 ```
+You can exec into the pod (after it has started) and inspect that the Dataset is available as follows:
+```
+$ kubectl exec -it nginx /bin/bash
+root@nginx:/# ls /mnt/datasets/example-dataset/
+noaa-weather-data-jfk-airport
+root@nginx:/# ls /mnt/datasets/example-dataset/noaa-weather-data-jfk-airport/
+LICENSE.txt  README.txt  clean_data.py  jfk_weather.csv  jfk_weather_cleaned.csv
+```
+```
