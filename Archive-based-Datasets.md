@@ -36,3 +36,41 @@ dataset-operator-76798546cf-9d6wj   1/1     Running     0          3m1s
 generate-keys-n7m5l                 0/1     Completed   0          3m1s
 minio-7979c89d5c-khncd              0/1     Running     0          3m
 ```
+
+# Usage
+
+Now we can create a Dataset based on a remote archive as follows:
+```yaml
+cat <<EOF | kubectl apply -f -
+apiVersion: com.ie.ibm.hpsys/v1alpha1
+kind: Dataset
+metadata:
+  name: example-dataset
+spec:
+  type: "ARCHIVE"
+  url: "https://dax-cdn.cdn.appdomain.cloud/dax-noaa-weather-data-jfk-airport/1.1.4/noaa-weather-data-jfk-airport.tar.gz"
+  format: "application/x-tar"
+EOF
+```
+You should see now a PVC created with the same name:
+```
+$ kubectl get pvc
+NAME              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+example-dataset   Bound    pvc-c58852a6-a597-4eb8-a05b-23d9899226bf   9314Gi     RWX            csi-s3         15s
+```
+You can reference the dataset in the pod either as a usual PVC or by using the labels as follows:
+```yaml
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    dataset.0.id: "example-dataset"
+    dataset.0.useas: "mount"
+spec:
+  containers:
+    - name: nginx
+      image: nginx
+EOF
+```
