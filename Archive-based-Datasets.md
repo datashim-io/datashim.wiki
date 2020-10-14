@@ -10,12 +10,19 @@ git clone https://github.com/IBM/dataset-lifecycle-framework.git
 cd dataset-lifecycle-framework
 git checkout archive
 ```
-After you check out the project and the correct branch, proceed with the installation.
+After you check out the project and the correct branch, proceed with the installation of minio.
+
+_If you already have a cloud object store, you can skip this step._
 ```
 make deployment
 kubectl apply -n dlf -f examples/minio/
 ```
 The above will install on the components in the `dlf` namespace.
+
+A final step would be to create a secret named `minio-conf` in the `dlf` namespace which would point on the connection information for the cloud object store you would be using. In the case you have provisioned our demo minio instance, execute the below. In different case adopt the connection details to reflect on your setup.
+```
+kubectl create secret generic minio-conf --from-literal='AWS_ACCESS_KEY_ID=minio' --from-literal='AWS_SECRET_ACCESS_KEY=minio123' --from-literal='ENDPOINT=http://minio-service:9000' -n dlf
+```
 
 You can check the status of the installation:
 ```
