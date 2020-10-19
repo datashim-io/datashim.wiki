@@ -1,6 +1,6 @@
 ## **What is the framework offering exactly?**
 
-**One new Custom Resource Definition: the Dataset.** Essentialy it's a pointer to an existing data source.
+**One new Custom Resource Definition: the Dataset.** Essentially this CRD is a declarative way to reference an existing data source. Moreover, we provide a mount-point in user's pod for each Dataset and expose an interface for caching mechanisms to leverage.
 Current implementation supports S3- and NFS-based data sources.
 
 ## **That's it? You just add one more CRD?**
