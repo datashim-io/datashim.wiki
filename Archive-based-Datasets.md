@@ -2,7 +2,7 @@
 
 * We will work with the branch [archive](https://github.com/IBM/dataset-lifecycle-framework/tree/archive)
 * You have kubectl utility installed and your account has admin rights to install service accounts etc
-* For demo purposes you can use minikube
+* For demo purposes you can use minikube.
 
 # Installation
 ```
